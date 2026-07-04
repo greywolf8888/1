@@ -1,0 +1,192 @@
+{
+  "fileDescription": "Vellum Ecosystem persistent global state for prompt-driven Web3 ecosystem development.",
+  "version": "v1.1",
+  "updatedAt": "2026-07-02T23:15:00+08:00",
+  "project": {
+    "name": "Vellum Ecosystem",
+    "root": "D:\\桌面\\WEB3生态",
+    "status": "gpt_executable_doc_os_ready",
+    "baselineDocuments": [
+      "Web3全栈开发完整设计方案_修订版.docx",
+      "02_总设计方案/Vellum_Network_正式设计总包.md",
+      "01_审查与修订/01_原文符合性审查矩阵.md",
+      "03_应用落地方案/01_双版本聊天DApp_正式设计.md",
+      "03_应用落地方案/02_通用合同存证系统_正式设计.md",
+      "03_应用落地方案/03_DeFi代币与合同NFT金融化_正式设计.md",
+      "03_应用落地方案/04_治理_NFT_AI与跨平台_正式设计.md",
+      "04_落地提示词/01_全流程落地提示词.md",
+      "10_GPT可执行文档操作系统/README.md",
+      "00_历史输入边界说明.md",
+      "10_GPT可执行文档操作系统/02_分层文档体系设计/04_全局接口错误码事件注册表.md",
+      "10_GPT可执行文档操作系统/05_质量门禁与自验证体系/01_文档质量门禁与GPT可执行性自验证.md"
+    ],
+    "technicalBaseline": [
+      "MLS RFC 9420",
+      "RFC 3161 Time-Stamp Protocol",
+      "NIST FIPS 186-5",
+      "OpenZeppelin Contracts",
+      "IPFS + Arweave",
+      "vLLM + Hugging Face Transformers"
+    ]
+  },
+  "execution": {
+    "currentStep": "Step 10",
+    "currentPhase": "gpt_executable_doc_os_readiness_checked",
+    "status": "ready_for_cli_start_and_planned_task_execution_with_backlog",
+    "activeSubCliLimit": 3,
+    "roleRatio": {
+      "developer": 2,
+      "reviewer": 1
+    },
+    "subCliPolicy": {
+      "developerCliTerminateAfterTask": true,
+      "reviewerCliRequiredPerPhase": true,
+      "mainCliOwnsGlobalState": true
+    },
+    "startupPolicy": {
+      "firstRead": [
+        "10_GPT可执行文档操作系统/README.md",
+        "00_历史输入边界说明.md",
+        "00_engine/memory/global-state.json",
+        "00_engine/memory/decision-log.md"
+      ],
+      "moduleTemplate": "10_GPT可执行文档操作系统/02_分层文档体系设计/02_模块12部分标准模板.md",
+      "globalRegistry": "10_GPT可执行文档操作系统/02_分层文档体系设计/04_全局接口错误码事件注册表.md",
+      "qualityGate": "10_GPT可执行文档操作系统/05_质量门禁与自验证体系/01_文档质量门禁与GPT可执行性自验证.md",
+      "historicalInputBoundary": "00_历史输入边界说明.md"
+    }
+  },
+  "phases": {
+    "phase0": {
+      "name": "架构设计与规范定义",
+      "status": "prompt_ready"
+    },
+    "phase1": {
+      "name": "智能合约核心层",
+      "status": "prompt_ready"
+    },
+    "phase2": {
+      "name": "金融模型核心逻辑",
+      "status": "prompt_ready"
+    },
+    "phase3": {
+      "name": "存证与聊天加密层",
+      "status": "prompt_ready"
+    },
+    "phase4": {
+      "name": "DeFi与NFT金融化",
+      "status": "prompt_ready"
+    },
+    "phase5": {
+      "name": "治理与跨平台",
+      "status": "prompt_ready"
+    },
+    "phase6": {
+      "name": "前端应用层",
+      "status": "prompt_ready"
+    },
+    "phase7": {
+      "name": "后端服务与AI集成",
+      "status": "prompt_ready"
+    },
+    "phase8": {
+      "name": "测试与安全审计",
+      "status": "prompt_ready"
+    },
+    "phase9": {
+      "name": "部署与商业化准备",
+      "status": "prompt_ready"
+    }
+  },
+  "interfaces": {
+    "confirmed": [
+      "IStablecoinAdapter",
+      "MockStablecoinAdapter",
+      "USDTStablecoinAdapter",
+      "ChainAdapter",
+      "EvidencePackage",
+      "PrivacyExportEnvelope",
+      "ChatPrivacyErasureReceipt",
+      "KeyTransparencyEntry",
+      "TransactionState",
+      "ModelRegistryEntry",
+      "GlobalInterfaceErrorEventRegistry",
+      "Module12PartExecutableSpec",
+      "GPTExecutableQualityGate"
+    ],
+    "draft": [
+      "OracleAdapter",
+      "RiskEngine",
+      "CrossChainMessageEnvelope",
+      "MLSDeviceCredential"
+    ]
+  },
+  "risks": [
+    {
+      "id": "RISK-P0-STABLECOIN-COUPLING",
+      "level": "P0",
+      "status": "mitigated_by_design",
+      "summary": "核心金融逻辑不得依赖 USDT 或任何具体稳定币实现。"
+    },
+    {
+      "id": "RISK-P0-PRIVACY-FORENSIC-MIXING",
+      "level": "P0",
+      "status": "mitigated_by_design",
+      "summary": "隐私域不得自动进入取证域、链上、IPFS、Arweave、NFT 或治理。"
+    },
+    {
+      "id": "RISK-P0-CHAT-PRIVACY-DECRYPTION",
+      "level": "P0",
+      "status": "mitigated_by_design",
+      "summary": "聊天隐私模式中服务端、管理员、运维和 AI 均不得解密隐私明文或会话密钥。"
+    },
+    {
+      "id": "RISK-P0-CHAT-ERASURE-SCOPE",
+      "level": "P0",
+      "status": "mitigated_by_design",
+      "summary": "聊天隐私擦除必须覆盖数据库、对象存储、缓存、队列、推送、CDN、日志、崩溃日志、数据仓库入口、备份保留和删除 SLA。"
+    }
+  ],
+  "todos": [
+    {
+      "id": "TODO-PRE-CODE-001",
+      "priority": "P0",
+      "summary": "进入真实编码前锁定依赖版本和许可证。"
+    },
+    {
+      "id": "TODO-PRE-CODE-002",
+      "priority": "P0",
+      "summary": "进入金融模块编码前确认 Mock 稳定币适配器和 USDT 适配器接口不泄漏到核心逻辑。"
+    },
+    {
+      "id": "TODO-PHASE3-CHAT-001",
+      "priority": "P0",
+      "summary": "进入 Phase 3 时生成 MLS/E2EE、取证证据包和隐私擦除清单的真实开发规格。"
+    },
+    {
+      "id": "TODO-BACKLOG-OPS-001",
+      "priority": "P0",
+      "summary": "进入真实部署前补齐环境矩阵、CI/CD、SLO/SLI 监控告警规格。"
+    },
+    {
+      "id": "TODO-BACKLOG-DX-001",
+      "priority": "P1",
+      "summary": "进入 SDK/API 开发前补齐 OpenAPI、TypeScript SDK、本地开发环境和示例应用。"
+    },
+    {
+      "id": "TODO-BACKLOG-AI-XCHAIN-001",
+      "priority": "P1",
+      "summary": "进入 AI/RAG 或跨链开发前补齐 RAG 权限过滤和跨链适配器独立实施规格。"
+    }
+  ],
+  "decisions": [
+    "DEC-20260630-001",
+    "DEC-20260630-002",
+    "DEC-20260630-003",
+    "DEC-20260630-004",
+    "DEC-20260701-005",
+    "DEC-20260701-006",
+    "DEC-20260701-007",
+    "DEC-20260701-008"
+  ]
+}
